@@ -112,6 +112,7 @@ await L.sleep(50);
 ok(await p.evaluate(()=>document.getElementById('auth-setpw-panel').style.display!=='none'&&document.getElementById('auth-signup-panel').style.display==='none'),'sign-up navigation cannot leave the gate');
 let paint=await p.evaluate(AUDIT);
 ok(paint.gate.length>0&&paint.gate.every(function(r){return r.size>=15&&goldOrWhite(r.color);}),'password text is 15px+ white or gold: '+JSON.stringify(paint.gate));
+ok(await p.evaluate(()=>document.getElementById('sp-rule-len').textContent==='At least 8 characters'),'length rule reads At least 8 characters');
 await shot(p,'#sp-save',SHOT+'/password-390x844.png');
 
 async function tryPw(a,b){
