@@ -40,6 +40,7 @@
       <div class="input-group"><label>Password</label><input type="password" id="auth-password" placeholder="Enter password" autocomplete="current-password" onkeydown="authKey(event)"></div>
       <div class="auth-error" id="auth-error"></div>
       <button class="btn btn-primary w-full" id="auth-login-btn" onclick="login()">Sign in</button>
+      <div class="auth-note"><button type="button" class="auth-link pw-code-link" id="auth-code-link" onclick="showLoginCode()">Email me a code instead</button></div>
       <div class="auth-note" id="auth-resend-wrap" style="display:none;">Did not get the email? <span class="auth-link" onclick="resendConfirm()">Send it again</span></div>
       <div class="auth-note"><span class="auth-link" onclick="showForgot(true)">Forgot password?</span></div>
       <div class="auth-note" id="auth-signup-link-wrap">New here? <span class="auth-link" onclick="showSignup(true)">Create an account</span></div>
@@ -72,6 +73,27 @@
       <div class="input-group"><label>Confirm password</label><input type="password" id="np-confirm" autocomplete="new-password"></div>
       <div class="auth-error" id="np-error"></div>
       <button class="btn btn-primary w-full" onclick="saveNewPassword()">Save password</button>
+    </div>
+    <div id="auth-setpw-panel" style="display:none;">
+      <div class="auth-title pw-screen-title">Create your password</div>
+      <p class="pw-lead">This keeps your collection private. Next time you can sign in with it, or ask for an email code.</p>
+      <div class="input-group"><label for="sp-new">Password</label><div class="pw-row"><input type="password" id="sp-new" autocomplete="new-password" oninput="pwGateRules()"><button type="button" class="pw-toggle" id="sp-new-toggle" onclick="pwToggle('sp-new','sp-new-toggle')">Show</button></div></div>
+      <ul class="pw-rules" id="sp-rules"><li id="sp-rule-len" data-ok="0">At least 8 characters</li><li id="sp-rule-letter" data-ok="0">At least one letter</li><li id="sp-rule-num" data-ok="0">At least one number</li></ul>
+      <div class="input-group"><label for="sp-confirm">Confirm password</label><div class="pw-row"><input type="password" id="sp-confirm" autocomplete="new-password" onkeydown="if(event.key==='Enter')saveCreatePassword()"><button type="button" class="pw-toggle" id="sp-confirm-toggle" onclick="pwToggle('sp-confirm','sp-confirm-toggle')">Show</button></div></div>
+      <div class="auth-error" id="sp-error"></div>
+      <button class="btn btn-primary w-full" id="sp-save" type="button" onclick="saveCreatePassword()">Save password</button>
+    </div>
+    <div id="auth-code-panel" style="display:none;">
+      <div class="auth-title pw-screen-title">Email me a code</div>
+      <p class="pw-lead">For an account you already have. We email a 6-digit code.</p>
+      <div id="lc-step-email"><div class="input-group"><label for="lc-email">Email</label><input type="email" id="lc-email" maxlength="120" autocapitalize="none" inputmode="email" autocomplete="username" placeholder="you@email.com"></div>
+      <button class="btn btn-primary w-full" id="lc-send" type="button" onclick="loginCodeSend()">Email me a sign-in code</button></div>
+      <div id="lc-step-code" style="display:none;"><p class="pw-lead" id="lc-sent"></p>
+      <div class="input-group"><label for="lc-otp">6-digit code</label><input type="text" id="lc-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456"></div>
+      <button class="btn btn-primary w-full" id="lc-verify" type="button" onclick="loginCodeVerify()">Sign in</button>
+      <div class="auth-note"><button type="button" class="auth-link pw-code-link" onclick="loginCodeSend()">Send again</button></div></div>
+      <div class="auth-error" id="lc-error"></div>
+      <div class="auth-note"><button type="button" class="auth-link pw-code-link" onclick="loginCodeBack()">Back to password sign-in</button></div>
     </div>
     <div id="auth-retry-panel" style="display:none;">
       <div class="auth-title" style="font-size:30px;">We could not reach EVOai</div>

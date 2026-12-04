@@ -1,5 +1,6 @@
 src/vehicle-app/node_modules/
 src/vehicle-app/cloud/node_modules/
+src/evoai-cloud/tests/.pglite/
 src/vehicle-app/cloud/screens/
 src/vehicle-app/cloud/evoai-cloud.html
 src/vehicle-app/cloud/app.css

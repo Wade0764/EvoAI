@@ -52,6 +52,7 @@ node tests/roles_logic.js
 node tests/presshold.js
 node tests/values25b.js
 node tests/signup.js
+node tests/password_gate.js
 node tests/formsafe.js
 node tests/rename.js
 node tests/sort.js
