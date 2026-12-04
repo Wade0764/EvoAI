@@ -74,7 +74,7 @@ def _publish(html):
     sw_dirs=[os.path.join(ROOT,'cloud')]
     src_sw=os.path.join(CLOUD,'sw.js')
     if os.path.isfile(src_sw):sw_dirs.append(CLOUD)
-    shell="var CACHE='evoai-shell-v40-cleanup';"
+    shell="var CACHE='evoai-shell-v41-password';"
     for d in sw_dirs:
         sw=os.path.join(d,'sw.js')
         if not os.path.isfile(sw):continue
@@ -118,6 +118,7 @@ if not os.path.exists(SRC):
     exec(open(T+'patches_roles.py',encoding='utf-8').read())
     exec(open(T+'patches_pricelist.py',encoding='utf-8').read())
     exec(open(T+'patches_cleanup.py',encoding='utf-8').read())
+    exec(open(T+'patches_password.py',encoding='utf-8').read())
     if errs:
         print('\n'.join(errs));sys.exit(1)
     _publish(html_head+js+html_tail)
@@ -268,6 +269,7 @@ exec(open(T+'patches_requests.py').read())  # v37 / v40 requests (p40)
 exec(open(T+'patches_roles.py').read())  # v38 roles, estimates, history (p41)
 exec(open(T+'patches_pricelist.py').read())  # v39 price list (p42)
 exec(open(T+'patches_cleanup.py',encoding='utf-8').read())  # v40 cleanup
+exec(open(T+'patches_password.py',encoding='utf-8').read())  # password gate after email-code sign-up
 if errs:
     print('\n'.join(errs));sys.exit(1)
 vendor=open('/workspace/vehicle-app/cloud/vendor/supabase.js').read()

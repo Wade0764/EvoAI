@@ -58,6 +58,9 @@ ok(/did not work|expired/.test(await p.evaluate(()=>document.getElementById('sl-
 await p.evaluate(()=>{setVal('sl-otp','123456');suVerify();});await L.sleep(2000);
 let s=await L.state(p);
 ok(s.rpcs.some(r=>r.name==='redeem_invite'&&r.args.p_code===CODE),'invite auto-redeemed after sign-in');
+ok(await p.evaluate(()=>document.getElementById('auth-setpw-panel')&&document.getElementById('auth-setpw-panel').style.display!=='none'),'password step shows before the app');
+ok(await p.evaluate(()=>document.getElementById('app-shell').classList.contains('hidden')),'app stays hidden until a password is saved');
+await p.evaluate(()=>{setVal('sp-new','password123');setVal('sp-confirm','password123');saveCreatePassword();});await L.sleep(2000);
 ok(await p.evaluate(()=>document.getElementById('auth-screen').style.display==='none'),'user is in the app');
 ok(await p.evaluate(()=>!!document.getElementById('evo-sheet')&&/Welcome to EvoAI/.test(document.getElementById('evo-sheet').innerText)),'success sheet shown');
 ok(await p.evaluate(()=>localStorage.getItem('evo_pending_invite')===null),'pending code cleared');
