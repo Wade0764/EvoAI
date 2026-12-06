@@ -1,0 +1,554 @@
+/* EvoAI desktop layout (mockup). Applies only at 1024px and wider. Mobile is unchanged. */
+
+@media (min-width: 1024px) {
+
+  /* ---------- Contrast: white or gold, no grey text ---------- */
+  .vch-lab,
+  .vch-chg .vch-rl,
+  .vch-axis,
+  .vch-leg,
+  .vch-bub .d,
+  .vch-ranges button,
+  .cn-meta,
+  .page-subtitle,
+  .whl-hint,
+  .whl-ymm,
+  .whl-cl,
+  .whl-lv,
+  .auth-tag,
+  .auth-note,
+  .vch-disc {
+    color: #E2C58E !important;
+  }
+  .vch-bt { fill: #E2C58E !important; stroke: #07080A !important; }
+  .page-subtitle { color: #F2F0EB !important; }
+
+  /* ---------- 1. Sign-in / password: split brand + form ---------- */
+  #auth-screen.desk-auth {
+    display: grid !important;
+    grid-template-columns: minmax(420px, 1.05fr) minmax(480px, 1fr);
+    align-items: stretch;
+    justify-content: stretch;
+    padding: 0 !important;
+    background: #07080A;
+  }
+  /* Don't fight the app hiding the auth screen after sign-in. */
+  #auth-screen.desk-auth[style*="display: none"],
+  #auth-screen.desk-auth[style*="display:none"] {
+    display: none !important;
+  }
+  .desk-auth-brand {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 72px 56px;
+    overflow: hidden;
+    background:
+      radial-gradient(90% 70% at 50% 42%, rgba(10, 90, 66, .42), rgba(3, 34, 24, .18) 42%, transparent 68%),
+      radial-gradient(80% 80% at 100% 100%, rgba(3, 34, 24, .85), transparent 55%),
+      #07080A;
+    border-right: 1px solid rgba(226, 197, 142, .22);
+  }
+  .desk-auth-brand::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(180deg, rgba(43, 143, 104, .16), transparent 28%),
+      linear-gradient(90deg, transparent, rgba(226, 197, 142, .06) 50%, transparent);
+  }
+  .desk-auth-brand .auth-logo { margin: 0; position: relative; z-index: 1; }
+  .desk-auth-brand .evo-lockup.evo-lg-new {
+    width: 196px !important;
+    max-width: 46% !important;
+    aspect-ratio: 1 !important;
+  }
+  .desk-auth-brand .evo-wmt {
+    font-size: 52px !important;
+    letter-spacing: .42em !important;
+    padding-left: .42em;
+    margin-top: 28px;
+  }
+  .desk-auth-brand .evo-tag,
+  .desk-auth-brand .desk-tagline {
+    position: relative;
+    margin-top: 22px;
+    padding-top: 16px;
+    font-size: 16px !important;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    color: #E2C58E !important;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .desk-auth-brand .evo-tag::before,
+  .desk-auth-brand .desk-tagline::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 160px;
+    height: 1px;
+    transform: translateX(-50%);
+    background: linear-gradient(90deg, transparent, #E8D6A6, transparent);
+  }
+  .desk-auth-brand .desk-brand-sub {
+    margin-top: 18px;
+    max-width: 28ch;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #F2F0EB;
+    position: relative;
+    z-index: 1;
+  }
+
+  #auth-screen.desk-auth .auth-card {
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 48px 24px;
+    align-self: center;
+    box-sizing: border-box;
+  }
+  #auth-screen.desk-auth .auth-card > .auth-logo { display: none !important; }
+  #auth-screen.desk-auth.desk-auth-gate .auth-card > .auth-title:not(.pw-screen-title),
+  #auth-screen.desk-auth.desk-auth-gate .auth-card > .auth-tag { display: none !important; }
+
+  #auth-screen.desk-auth .auth-title {
+    font-size: 36px;
+    color: #F2F0EB;
+  }
+  #auth-screen.desk-auth .pw-screen-title {
+    font-size: 36px !important;
+    color: #F2F0EB !important;
+    font-weight: 400;
+  }
+  #auth-screen.desk-auth .pw-lead {
+    font-size: 16px;
+    color: #E2C58E;
+  }
+  #auth-screen.desk-auth .auth-note,
+  #auth-screen.desk-auth .auth-link,
+  #auth-screen.desk-auth button.auth-link.pw-code-link {
+    color: #E2C58E !important;
+    font-size: 16px;
+  }
+
+  /* ---------- 2. Overview: balanced value + full-width chart card ---------- */
+  /* Use the full main pane on desktop instead of the phone-width max. */
+  .page { max-width: none; }
+  #page-client-portal.active > #cp-welcome,
+  #page-dashboard.active > #dash-empty { order: 0 !important; }
+  #page-client-portal.active > .topline { order: 1 !important; }
+  #page-client-portal.active > #cp-hero,
+  #page-dashboard.active > #dash-hero { order: 2 !important; }
+  #page-client-portal.active > #cp-ovc-wrap,
+  #page-dashboard.active > #dash-ovc-wrap { order: 3 !important; margin-top: 8px; }
+
+  #cp-welcome .welcome,
+  #page-dashboard .welcome {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  #cp-welcome .w-line,
+  #page-dashboard .w-line {
+    font-size: 16px !important;
+    letter-spacing: 0 !important;
+    color: #F2F0EB !important;
+    font-weight: 400 !important;
+    line-height: 1.4 !important;
+  }
+  #cp-welcome .w-sub,
+  #page-dashboard .w-sub {
+    font-size: 15px !important;
+    margin-top: 0 !important;
+    color: #E2C58E !important;
+  }
+
+  /* Compact Aston Martin masthead so the vehicle grid can appear on a 900px screen. */
+  .ctitle, .cn-crest { padding: 0 !important; }
+  .cn-crest .ctitle-eyebrow { margin: 0 0 4px !important; }
+  .cn-top { margin-bottom: 6px !important; width: 120px !important; }
+  .cn-name {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 10px 14px;
+    width: 100%;
+  }
+  .cn-the, .cn-suf, .cn-hero {
+    display: inline !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding-left: .12em !important;
+  }
+  .cn-the, .cn-suf { font-size: 16px !important; letter-spacing: .32em !important; }
+  .cn-hero { font-size: 36px !important; letter-spacing: .14em !important; }
+  .ctitle-name,
+  #page-client-detail .ctitle-name { font-size: 36px !important; }
+  .cn-meta { margin-top: 6px !important; color: #E2C58E !important; }
+  .cn-rule, .ctitle-rule { margin-top: 6px !important; }
+  .topline.has-ct { margin-bottom: 12px !important; gap: 10px !important; }
+  .page { padding-top: 20px; padding-bottom: 40px; }
+
+  .vch.desk-vch {
+    display: grid;
+    grid-template-columns: minmax(280px, 0.82fr) minmax(0, 1.4fr);
+    gap: 28px 40px;
+    align-items: center;
+    padding: 20px 28px 16px;
+    border: 1px solid rgba(43, 143, 104, .45);
+    border-radius: 20px;
+    background:
+      linear-gradient(180deg, rgba(10, 90, 66, .10), rgba(7, 8, 10, 0) 46%),
+      #0A0C0F;
+    box-shadow: inset 0 1px 0 rgba(43, 143, 104, .35);
+  }
+  .vch.desk-vch .vch-head {
+    min-width: 0;
+  }
+  .vch.desk-vch .vch-big {
+    width: fit-content;
+    max-width: 100%;
+    font-size: 64px;
+    line-height: 1;
+    margin-top: 10px;
+    color: #F2F0EB;
+  }
+  .vch.desk-vch .desk-vch-chart {
+    min-width: 0;
+    width: 100%;
+  }
+  .vch.desk-vch .vch-plot {
+    width: 100% !important;
+    margin-top: 0;
+  }
+  .vch.desk-vch .vch-plot svg,
+  .vch.desk-vch .vch-svg,
+  .vch.desk-vch .vch-svg svg {
+    width: 100% !important;
+    display: block;
+  }
+  .vch.desk-vch .vch-ins {
+    grid-column: 1 / -1;
+    max-width: 100%;
+    margin-top: 2px;
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+  .vch.desk-vch .due-chip,
+  #cp-vch .due-chip,
+  #dash-vch .due-chip,
+  .vch-host .due-chip {
+    position: static !important;
+    inset: auto !important;
+    flex: none;
+    margin: 0 0 0 8px !important;
+  }
+  .vch.desk-vch .vch-inst,
+  .vch-ins .vch-inst {
+    flex: 1;
+    min-width: 0;
+    white-space: normal !important;
+  }
+  #cp-ovc-portfolio > .sh,
+  #dash-ovc-portfolio > .sh,
+  #cp-ovc-wrap .ovc-p > .sh { display: none !important; }
+  .vch.desk-vch .vch-disc { color: #E2C58E !important; font-size: 15px; margin-top: 10px; }
+
+  /* Advisor / empty value: compact, not a stretched box */
+  #dash-hero .vb,
+  #cp-hero .vb,
+  #dash-hero .hero-grid,
+  #cp-hero .hero-grid {
+    width: fit-content;
+    max-width: 100%;
+    padding: 18px 22px;
+    border: 1px solid rgba(43, 143, 104, .45);
+    border-radius: 16px;
+    background: #0A0C0F;
+  }
+  #dash-hero .num,
+  #cp-hero .num {
+    width: fit-content;
+    font-size: 48px;
+  }
+
+  /* ---------- 3. Chart period buttons: high contrast ---------- */
+  .vch-ranges {
+    max-width: none !important;
+    width: 100%;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .vch-ranges button {
+    flex: 1;
+    min-height: 44px;
+    background: transparent;
+    border: 1px solid rgba(226, 197, 142, .55) !important;
+    color: #F2F0EB !important;
+    border-radius: 999px;
+    font: 600 16px/1 inherit;
+    letter-spacing: .06em;
+  }
+  .vch-ranges button.on {
+    color: #F2F0EB !important;
+    background-color: #0A5A42 !important;
+    background-image:
+      linear-gradient(128deg, rgba(3,34,24,.62) 0%, rgba(3,34,24,.08) 32%, rgba(10,90,66,0) 42%, rgba(10,90,66,.5) 52%, rgba(10,90,66,0) 63%, rgba(3,34,24,.14) 74%, rgba(3,34,24,.68) 100%),
+      linear-gradient(90deg, rgba(3,34,24,.42), transparent 16%, transparent 84%, rgba(3,34,24,.42)),
+      url("assets/carbon-twill.webp") !important;
+    background-size: 100% 100%, 100% 100%, 32px 32px !important;
+    background-position: center, center, 0 0 !important;
+    background-repeat: no-repeat, no-repeat, repeat !important;
+    border-color: #032218 !important;
+    box-shadow: inset 0 1px 0 #2B8F68, inset 0 -9px 14px rgba(3,34,24,.55) !important;
+    text-shadow: 0 1px 0 rgba(3,34,24,.85);
+  }
+  .vch-ranges button:disabled {
+    opacity: 1;
+    color: #E2C58E !important;
+    border-color: rgba(226, 197, 142, .28) !important;
+    background: transparent !important;
+  }
+
+  /* ---------- 4. Page headers: professional, left-aligned ---------- */
+  .page-header {
+    flex-direction: row !important;
+    align-items: flex-end !important;
+    justify-content: space-between !important;
+    text-align: left !important;
+    gap: 16px !important;
+    margin: 16px 0 28px !important;
+  }
+  .page-header > div:first-child {
+    align-items: flex-start !important;
+    text-align: left;
+  }
+  .page-header .head-actions {
+    width: auto !important;
+    justify-content: flex-end !important;
+  }
+  .page-title,
+  #page-garage .page-title {
+    font-family: 'Cormorant Garamond', 'EvoDisplay', Georgia, serif !important;
+    font-size: 44px !important;
+    letter-spacing: .12em !important;
+    padding-left: .08em;
+    color: #E2C58E;
+    text-transform: uppercase;
+  }
+
+  /* ---------- 5. Garage + overview: responsive card grid ---------- */
+  .whl.desk-grid .whl-head {
+    margin-bottom: 8px;
+  }
+  .whl.desk-grid .whl-hint,
+  .whl.desk-grid .whl-pos,
+  .whl.desk-grid .whl-nav,
+  .whl.desk-grid .whl-guide,
+  .whl.desk-grid .whl-dots,
+  .whl.desk-grid .whl-dot {
+    display: none !important;
+  }
+  .whl.desk-grid .whl-stage {
+    height: auto !important;
+    overflow: visible !important;
+    cursor: default;
+    perspective: none;
+  }
+  .whl.desk-grid .whl-ring {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    perspective: none;
+  }
+  .whl.desk-grid.desk-grid-2 .whl-ring {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 920px;
+  }
+  .ph-hint { display: none !important; }
+  .whl.desk-grid .whl-card {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    z-index: 1 !important;
+    border: 1px solid rgba(43, 143, 104, .5);
+    border-radius: 18px;
+    box-shadow: 0 16px 36px -16px rgba(0,0,0,.7), inset 0 1px 0 rgba(43, 143, 104, .28);
+  }
+  .whl.desk-grid .whl-card .whl-dim { display: none !important; }
+  .whl.desk-grid .whl-ph {
+    height: 210px;
+  }
+  .whl.desk-grid .whl-ph img {
+    opacity: 1 !important;
+  }
+  .whl.desk-grid .whl-nm {
+    white-space: nowrap;
+    font-size: 26px;
+    color: #F2F0EB;
+  }
+  .whl.desk-grid .whl-info { padding: 14px 16px 16px; }
+  .desk-veh-sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 10px 0 14px;
+  }
+  .desk-veh-sec-head h3 {
+    margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #E2C58E;
+    font-weight: 500;
+  }
+  .ovc-wrap { margin-top: 22px; }
+  .ovc-seg { max-width: 640px; }
+
+  /* ---------- 6. Vehicle page: keep sidebar, 2 columns ---------- */
+  #modal-vehicle-detail.desk-laid {
+    position: fixed !important;
+    top: var(--vah, 61px) !important;
+    left: var(--desk-side, 196px) !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+    background: #07080A !important;
+    z-index: 80 !important;
+    display: flex !important;
+    align-items: stretch !important;
+    justify-content: stretch !important;
+  }
+  #modal-vehicle-detail.desk-laid .modal {
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 40px 48px !important;
+    min-height: 100%;
+    max-height: none !important;
+    overflow: auto;
+    background: #07080A;
+  }
+  #modal-vehicle-detail.desk-laid .backbar {
+    margin: 0 -40px 16px !important;
+    padding: 10px 40px 10px !important;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  .desk-veh-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: 28px 36px;
+    align-items: start;
+  }
+  .desk-veh-left, .desk-veh-right { min-width: 0; }
+  #modal-vehicle-detail.desk-laid #vd-img-area,
+  #modal-vehicle-detail.desk-laid .pfg,
+  #modal-vehicle-detail.desk-laid .pfg-stage {
+    width: 100%;
+  }
+  #modal-vehicle-detail.desk-laid #vd-img-area {
+    max-height: 236px;
+    overflow: hidden;
+    border-radius: 16px;
+  }
+  #modal-vehicle-detail.desk-laid .pfg-stage,
+  #modal-vehicle-detail.desk-laid .pfg-stage img,
+  #modal-vehicle-detail.desk-laid .pfg-slide img {
+    max-height: 236px;
+    width: 100%;
+    object-fit: cover;
+  }
+  #modal-vehicle-detail.desk-laid .vhead h1 {
+    font-size: 42px;
+    color: #F2F0EB;
+  }
+  #modal-vehicle-detail.desk-laid .vch.desk-vch {
+    grid-template-columns: 1fr;
+    padding: 22px 22px 18px;
+    margin-top: 8px;
+  }
+  #modal-vehicle-detail.desk-laid .vch.desk-vch .vch-big { font-size: 52px; }
+  #modal-vehicle-detail.desk-laid .vval { margin-top: 18px; }
+  #modal-vehicle-detail.desk-laid #vd-stats {
+    margin-top: 16px;
+  }
+  #modal-vehicle-detail.desk-laid #vd-key {
+    margin-top: 0;
+  }
+
+  /* Advisor home: compact value note, then grid */
+  #page-dashboard.active { padding-bottom: 40px; }
+  #dash-hero { margin-top: 4px; }
+  #dash-hero .vb,
+  #dash-hero .hero-grid {
+    width: fit-content !important;
+    max-width: 36rem;
+    padding: 14px 18px;
+  }
+  #page-dashboard.active > .topline {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    text-align: left !important;
+    gap: 12px !important;
+    margin: 8px 0 12px !important;
+    min-height: 48px;
+  }
+  #page-dashboard.active > .topline .head-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    width: auto !important;
+    justify-content: flex-end !important;
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+  }
+  #page-dashboard.active > .topline .btn-primary,
+  #page-dashboard.active > .topline .btn {
+    width: auto !important;
+  }
+  .ov-actions { display: none !important; }
+  #page-dashboard .ovc-wrap .desk-veh-sec-head { display: none; }
+  .whl.desk-grid .whl-head { display: none !important; }
+  #cp-ovc-portfolio > .desk-veh-sec-head ~ #cp-veh-sec > .sh.first { display: none !important; }
+  #dash-ovc-portfolio > .sec > .sh.first h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22px !important;
+    letter-spacing: .16em !important;
+    color: #E2C58E !important;
+  }
+  #modal-vehicle-detail.desk-laid[style*="display: none"],
+  #modal-vehicle-detail.desk-laid[style*="display:none"] {
+    display: none !important;
+  }
+}
+
+
+
