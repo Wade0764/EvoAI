@@ -9,6 +9,11 @@ OUT=os.path.join(CLOUD,'evoai-cloud.html')
 T=HERE+os.sep
 PUB=os.path.join(ROOT,'cloud','index.html')
 BASE=os.path.join(CLOUD,'base','v37-index.html')
+# One release number. Query-string the shell files that index.html loads so a
+# cache-first service worker misses them on the first reload after a deploy.
+SHELL_VER='43'
+SHELL_CACHE='evoai-shell-v%s-firstvisit'%SHELL_VER
+SHELL_Q='?v='+SHELL_VER
 def _materialise(html, directory):
     """Pull CSS, JS, fonts and images out of the shell. Splash CSS stays inline."""
     import base64
@@ -41,14 +46,21 @@ def _materialise(html, directory):
         '#boot-loading-text{margin-top:18px;font-size:18px;color:#F2F0EB}'
         '#boot-ring{width:168px;height:168px;display:block}')
     link=('<style id="splash-critical">'+splash+'</style>\n'
-          '<link rel="stylesheet" href="app.css">\n')
+          '<link rel="stylesheet" href="app.css'+SHELL_Q+'">\n')
     html=html[:css_m.start()]+link+html[css_m.end():]
     scripts=list(re.finditer(r'<script>(.*?)</script>',html,re.S))
     if len(scripts)<2:raise SystemExit('expected vendor and app scripts')
     open(os.path.join(directory,'vendor.js'),'w',encoding='utf-8').write(scripts[0].group(1))
     open(os.path.join(directory,'app.js'),'w',encoding='utf-8').write(scripts[1].group(1))
-    html=html[:scripts[1].start()]+'<script defer src="app.js"></script>'+html[scripts[1].end():]
-    html=html[:scripts[0].start()]+'<script defer src="vendor.js"></script>'+html[scripts[0].end():]
+    html=html[:scripts[1].start()]+'<script defer src="app.js'+SHELL_Q+'"></script>'+html[scripts[1].end():]
+    html=html[:scripts[0].start()]+'<script defer src="vendor.js'+SHELL_Q+'"></script>'+html[scripts[0].end():]
+    # Register before the deferred scripts so an update starts as soon as the
+    # new HTML arrives. register() is idempotent with the load-time call in app.js.
+    # Inserted after the inline scripts are extracted, so it is not published as vendor.js.
+    reg=('<script>if("serviceWorker"in navigator&&/^https?:/.test(location.protocol))'
+         '{navigator.serviceWorker.register("sw.js").catch(function(){});}</script>\n')
+    html=html.replace('<link rel="stylesheet" href="app.css'+SHELL_Q+'">\n',
+                      '<link rel="stylesheet" href="app.css'+SHELL_Q+'">\n'+reg,1)
     # offsets shifted; scripts[0] is before scripts[1], replacing [1] first keeps [0] valid.
     sizes.append(('app.css',os.path.getsize(os.path.join(directory,'app.css'))))
     sizes.append(('app.js',os.path.getsize(os.path.join(directory,'app.js'))))
@@ -74,7 +86,7 @@ def _publish(html):
     sw_dirs=[os.path.join(ROOT,'cloud')]
     src_sw=os.path.join(CLOUD,'sw.js')
     if os.path.isfile(src_sw):sw_dirs.append(CLOUD)
-    shell="var CACHE='evoai-shell-v42-desktop';"
+    shell="var CACHE='%s';"%SHELL_CACHE
     for d in sw_dirs:
         sw=os.path.join(d,'sw.js')
         if not os.path.isfile(sw):continue
@@ -82,6 +94,8 @@ def _publish(html):
         s=re.sub(r"var CACHE='[^']*';",shell,s,count=1)
         s=s.replace("'evoai-cloud.html',","'index.html','app.css','app.js','vendor.js','assets/lockup.webp','assets/mark.webp','assets/emblem.webp','assets/centre.webp','assets/inter.woff','assets/evodisplay.woff','assets/cormorant.woff',")
         s=s.replace("caches.match('evoai-cloud.html')","caches.match('index.html')")
+        for name in ('app.css','app.js','vendor.js'):
+            s=re.sub(r"'%s(?:\?v=\d+)?'"%re.escape(name),"'%s%s'"%(name,SHELL_Q),s)
         open(sw,'w',encoding='utf-8').write(s)
     if report:
         html_n,sizes=report

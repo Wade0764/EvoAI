@@ -67,3 +67,4 @@ node tests/pricelist_logic.js
 node tests/pricelist_parse.mjs
 node tests/cleanup_logic.js
 node tests/desktop_layout.js
+node tests/firstvisit.js

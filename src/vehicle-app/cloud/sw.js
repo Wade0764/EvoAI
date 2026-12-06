@@ -1,7 +1,7 @@
 /* EvoAI service worker: caches the app shell only. Never touches Supabase (auth, REST, storage). */
-var CACHE='evoai-shell-v42-desktop';
+var CACHE='evoai-shell-v43-firstvisit';
 var KEEP=/^evoai-dt-/;   /* document thumbnail cache (p18), owned by the page */
-var SHELL=['./','index.html','app.css','app.js','vendor.js','assets/lockup.webp','assets/mark.webp','assets/emblem.webp','assets/centre.webp','assets/carbon-twill.webp','assets/inter.woff','assets/evodisplay.woff','assets/cormorant.woff','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-32.png','icons/favicon-16.png','icons/icon-maskable-512.png'];
+var SHELL=['./','index.html','app.css?v=43','app.js?v=43','vendor.js?v=43','assets/lockup.webp','assets/mark.webp','assets/emblem.webp','assets/centre.webp','assets/carbon-twill.webp','assets/inter.woff','assets/evodisplay.woff','assets/cormorant.woff','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-32.png','icons/favicon-16.png','icons/icon-maskable-512.png'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return Promise.all(SHELL.map(function(u){return c.add(u).catch(function(){});}));}).then(function(){return self.skipWaiting();}));
 });
